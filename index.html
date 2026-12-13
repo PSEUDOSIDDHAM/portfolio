@@ -267,9 +267,10 @@ header nav a:hover{color:#1f4fd1}
 @media(max-width:760px){.colo{grid-template-columns:1fr;gap:16px}.hand{white-space:normal;max-width:11em}}
 /* spotify player drawer */
 .plp{border:1px solid #0b0b0b;border-radius:99px;padding:14px 20px;font:600 13px/1 'Instrument Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;transition:background .2s,color .2s}.plp:hover{background:#0b0b0b;color:#fff}
+.plbt{display:inline-flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.pld .hint{font:500 11.5px/1.4 'Instrument Sans',sans-serif;color:#6a6a64;margin:8px 4px 2px;text-align:center}
 .pld{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);width:min(440px,90vw);z-index:7;background:#fff;border:1px solid #0b0b0b;border-radius:14px;padding:8px;box-shadow:0 30px 50px -30px rgba(0,0,0,.5);animation:up2 .5s cubic-bezier(.2,.8,.2,1)}@keyframes up2{from{opacity:0;transform:translate(-50%,20px)}}
 .pld iframe{display:block;border:0;border-radius:10px;width:100%;height:152px}
-@media(max-width:760px){.pld{bottom:150px}}
+@media(max-width:760px){.pld{bottom:150px}.plb .plbt{order:2;width:100%}.plb .plbt .plp,.plb .plbt .plg{flex:1 1 auto;justify-content:center;padding:14px 16px}}
 
 /* v18: wordmark sits ABOVE the room, never over it */
 #top .pfw{top:calc(var(--hh) + 1vh);text-align:left;padding-left:max(24px,4vw);z-index:1;pointer-events:none}
@@ -370,7 +371,7 @@ h1{position:absolute;top:14px;left:16px;margin:0;font:400 28px/1 &#x27;Yatra One
 h1 small{display:block;font:13px &quot;DM Sans&quot;,sans-serif;margin-top:6px;color:#3a3a3a}
 nav{position:absolute;bottom:12px;left:8px;right:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 button{font:700 13px &quot;DM Sans&quot;,sans-serif;color:#161616;background:#f7d21e;border:2px solid #161616;border-radius:999px;padding:7px 13px;cursor:pointer;box-shadow:3px 3px 0 #161616;transition:transform .12s,box-shadow .12s}button:active{transform:translate(3px,3px);box-shadow:0 0 0 #161616}
-#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:grayscale(1) contrast(1.18);transition:opacity .7s}
+#ink{display:none!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:grayscale(1) contrast(1.18);transition:opacity .7s}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}.thumbs img{width:100%;display:block;border:2px solid #161616}
 #panel{position:absolute;inset:6% 4% 70px;background:var(--card);border-radius:14px;overflow:auto;padding:16px;display:none;max-width:760px;margin:auto;border:2px solid #161616;box-shadow:6px 6px 0 #161616}
 #panel h2{font:400 26px &#x27;Yatra One&#x27;,Georgia,sans-serif;margin:0 0 10px}
@@ -860,10 +861,10 @@ gcv.onpointercancel=()=&gt;{gdown=0};
 function drawBigGame(){if(mode!=&#x27;game&#x27;)return;gx.drawImage(GAME.canvas,0,0);$(&#x27;#gplay&#x27;).style.visibility=GAME.state==&#x27;play&#x27;?&#x27;hidden&#x27;:&#x27;visible&#x27;}
 const ov=document.createElement(&#x27;canvas&#x27;),oc=ov.getContext(&#x27;2d&#x27;);ov.id=&#x27;ink&#x27;;gl.domElement.after(ov);ov.width=Math.ceil(document.body.clientWidth/2);ov.height=Math.ceil(document.body.clientHeight/2);
 const sp={live:-1e5},dr=[];let lx=-1,ly=-1,lt=0,openAt=0;
-function drop(x,y,R){dr.push({x,y,R,t:performance.now(),p:rnd(0,6),dl:rnd(.4,1.1)*R*(Math.random()&lt;.6?1:.35)});if(dr.length&gt;70)dr.shift()}
+function drop(x,y,R){return;dr.push({x,y,R,t:performance.now(),p:rnd(0,6),dl:rnd(.4,1.1)*R*(Math.random()&lt;.6?1:.35)});if(dr.length&gt;70)dr.shift()}
 addEventListener(&#x27;pointerdown&#x27;,e=&gt;{sp.live=performance.now();lx=e.clientX;ly=e.clientY;drop(lx,ly,rnd(110,150))});
 addEventListener(&#x27;pointermove&#x27;,e=&gt;{sp.live=performance.now();if(lx&lt;0||Math.hypot(e.clientX-lx,e.clientY-ly)&gt;38){lx=e.clientX;ly=e.clientY;drop(lx,ly,rnd(55,95))}});
-function ink(t){try{inkRun(t)}catch(e){}}
+function ink(t){}
 function inkRun(t){if(!ov.width||!ov.height||!gl.domElement.width||!gl.domElement.height)return;const open=night||goal||panel.style.display==&#x27;block&#x27;||mode!=&#x27;room&#x27;;ov.style.opacity=open?0:1;if(!open)openAt=t;else if(t-openAt&gt;900)return;
  if(t-sp.live&gt;3500&amp;&amp;t-lt&gt;420&amp;&amp;!open&amp;&amp;dr.length&lt;14){lt=t;drop(innerWidth*(.5+.3*Math.sin(t/2600)),innerHeight*(.5+.2*Math.sin(t/1900)),rnd(70,110))}
  oc.globalCompositeOperation=&#x27;source-over&#x27;;oc.drawImage(gl.domElement,0,0,ov.width,ov.height);oc.globalCompositeOperation=&#x27;destination-out&#x27;;oc.fillStyle=&#x27;#000&#x27;;
@@ -1083,9 +1084,11 @@ plr.innerHTML=ALBUMS.map((al,i)=>`<div class="alb" data-i="${i}" style="--ry:${i
 const has=SPOTIFY_URL&&SPOTIFY_URL!=='#';
 plg.href=has?SPOTIFY_URL:'#';$('#pls0').textContent='';plg.style.display='';
 const sid=has&&(SPOTIFY_URL.match(/open\.spotify\.com\/(?:intl-\w+\/)?playlist\/([A-Za-z0-9]+)/)||[])[1];
-if(sid){const pp=document.createElement('button');pp.className='plp';pp.id='plp';pp.textContent='▶ Play here';plg.parentNode.insertBefore(pp,plg);
+if(sid){const pp=document.createElement('button');pp.className='plp';pp.id='plp';pp.type='button';pp.textContent='▶ Play here';
+ const wrap=document.createElement('div');wrap.className='plbt';plg.parentNode.insertBefore(wrap,plg);wrap.appendChild(pp);wrap.appendChild(plg);
+ const place=()=>{const d=document.getElementById('pld'),b=document.querySelector('.plb');if(d&&b)d.style.bottom=(b.offsetHeight+12)+'px'};addEventListener('resize',place);
  pp.onclick=()=>{let d=document.getElementById('pld');if(d){d.remove();pp.textContent='▶ Play here';return}d=document.createElement('div');d.className='pld';d.id='pld';
-  d.innerHTML='<iframe src="https://open.spotify.com/embed/playlist/'+sid+'?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify playlist"></iframe>';plv.appendChild(d);pp.textContent='■ Close player'}}
+  d.innerHTML='<iframe src="https://open.spotify.com/embed/playlist/'+sid+'?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Spotify playlist"></iframe><p class="hint">Tap ▶ inside the player. Not signed in to Spotify? It plays 30-second previews. Use “Play on Spotify” for full songs.</p>';plv.appendChild(d);place();pp.textContent='■ Close player'}}
 plg.addEventListener('click',e=>{if(!has){e.preventDefault();plg.classList.remove('nudge');void plg.offsetWidth;plg.classList.add('nudge')}});
 let pid=0,ang=0,vel=0,auto=calm?0:.16,tx=-16,ty=-16,rz=0,tz=0,drag=false,moved=0,lx=0,hov=false,run=false,raf=0,lt=0,mx=.5,my=.5,cur=-1;
 plr.style.setProperty('--n',N);const AB=[...plr.children],n2=$('#pln2'),n3=$('#pln3'),n1=$('#pln1');
@@ -1184,7 +1187,7 @@ const ch=(h,ps,figs)=>`<div class="ca-ch rv"><h3 class="l">${h}</h3><div>${ps.ma
 const CASE={
 0:{
  lede:'A youth Model UN that looked like the UN. I rebuilt it to look like the people who attend.',
- facts:[['Role','Identity, art direction'],['Year','2026'],['Scope','Logo, 24 characters, lettering, ID cards, social, truck art, web concept'],['Status','Redesign concept, made after the event'],['Credit','Imagery generated with AI under my art direction']],
+ facts:[['Role','Identity, art direction'],['Year','2026'],['Scope','Logo, 24 characters, lettering, ID cards, social, truck art, web concept'],['Status','Redesign concept, made after the event']],
  hero:fig('mun-ig-save',3,6,['Save the date'],'Save the date poster: a pink lightning burst with 22–23 August 2026 on a yellow star')+fig('mun-ig-reg',3,6,['Registrations open'],'Registrations open poster on cobalt with dates, venue and a register button')+fig('mun-ig-voice',3,6,['The world needs your voice'],'The world needs your voice: a cartoon delegate shouting into a megaphone on cyan')+fig('mun-ig-hear',3,6,['Hear me out'],'Hear me out poster in black cut-out type on pink'),
  body:[
   ch('The brief',[
@@ -1225,7 +1228,7 @@ const CASE={
    fig('mun-web',6,12,['Website','Concept mockup'],'Website concept on a laptop reading Speak up. Raise it.')])
  ],
  end:'The shipped poster asked people to attend. This one asks them to speak.',
- note:'Redesign concept, made after the event. Imagery generated with AI under my art direction. QR codes and bracketed text are placeholders, and the website is a concept mockup.'
+ note:'Redesign concept, made after the event. QR codes and bracketed text are placeholders, and the website is a concept mockup.'
 },
 1:{
  lede:'The future as the year 2000 imagined it: chrome, fisheye, a barcode on everything.',
